@@ -32,3 +32,22 @@
 //     btn.disabled = false;
 //   }
 // }
+
+
+
+
+
+
+
+
+
+
+async function getJoke() {
+  document.getElementById("setup").innerText = "Loading...";
+  document.getElementById("btn").disabled = true;
+  const res = await fetch("https://v2.jokeapi.dev/joke/Any?type=twopart");
+  const data = await res.json();
+  document.getElementById("btn").disabled = false;
+  document.getElementById("setup").innerText = data.setup;
+  document.getElementById("punchline").innerText = data.punchline;
+}
