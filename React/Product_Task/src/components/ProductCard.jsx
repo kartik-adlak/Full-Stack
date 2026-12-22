@@ -32,9 +32,10 @@ function ProductCard({ product }) {
 
         <div className="flex gap-2 mt-4">
 
-          <button className="flex-1 bg-blue-600 text-white py-2 rounded-lg"
-                  onClick={() => console.log("Product Added to Cart:", product.name)}
-           >
+          <button 
+                className="flex-1 bg-blue-600 text-white py-2 rounded-lg"
+                 onClick={() => console.log("Product Added to Cart:", product.name)}
+          >
             <ShoppingCart size={18} className="inline mr-2" />
             Add to Cart
           </button>
@@ -51,3 +52,4 @@ function ProductCard({ product }) {
 }
 
 export default ProductCard;
+

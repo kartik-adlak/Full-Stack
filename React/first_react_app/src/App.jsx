@@ -3,10 +3,12 @@ import Student from "./components/Student"
 import Welcome from "./components/Welcome"
 import About from "./components/About"
 import Skills from "./components/Skills"
+import Counter from "./components/Counter"
 
 function App() {
   return (
     <>
+       <Counter/>
       <Navbar/>
       <Welcome/> 
       <About/>
