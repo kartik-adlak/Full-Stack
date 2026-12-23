@@ -13,16 +13,16 @@ const App = () => {
       {/* <div>App</div> */}
       <Login/>
 
-       {/* <LoginPage/> */}
-      {/* <input
+       <LoginPage/>
+      <input
        type="text"
        name="sometext"
        id="someText"
        className="border"
        onChange={taketext}
-      /> */}
+      />
 
-      {/* <p>{text}</p> */}
+      <p>{text}</p>
 </>
   )
 }
