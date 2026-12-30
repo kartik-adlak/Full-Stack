@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Document</title>
+  </head>
+  <body>
+    RICR Student Welcome Message Generator
+    <script>
+      const studentName = "Kartik Adlak";
+      const course = "B.Tech Computer Science";
+      const instructorName = "Rahul Sharma";
+      const completedClasses = 15;
+      const city = "Bhopal";
+      const totalClasses = 40;
+
+      const welcomeMessage = `Welcome ${studentName}! You are enrolled in ${course}.`;
+      console.log("----- WELCOME MESSAGE -----");
+      console.log(welcomeMessage);
+
+      const message1 =
+        "Hello " + studentName + ", your instructor is " + instructorName + ".";
+
+      console.log("\n----- STRING CONCATENATION -----");
+      console.log(message1);
+
+      const message2 = `Hello ${studentName}, your instructor is ${instructorName}.`;
+
+      console.log("\n----- TEMPLATE LITERAL -----");
+      console.log(message2);
+l
+      const studentDetails = `Student: ${studentName}, Course: ${course}, Instructor: ${instructorName}`;
+      console.log("\n----- STUDENT DETAILS -----");
+      console.log(studentDetails);
+
+      const remainingClasses = `Remaining Classes: ${totalClasses - completedClasses}`;
+
+      console.log("\n----- CLASS PROGRESS -----");
+      console.log(remainingClasses);
+      const cityMessage = `Student City: ${city.toUpperCase()}`;
+      console.log("\n----- CITY INFORMATION -----");
+      console.log(cityMessage);
+      const summary = `Name: ${studentName}
+      Course: ${course}
+      Instructor: ${instructorName}
+      Completed Classes: ${completedClasses}
+      Total Classes: ${totalClasses}
+      Remaining Classes: ${totalClasses - completedClasses}
+      City: ${city.toUpperCase()}`;
+      console.log(summary);
+    </script>
+  </body>
+</html>

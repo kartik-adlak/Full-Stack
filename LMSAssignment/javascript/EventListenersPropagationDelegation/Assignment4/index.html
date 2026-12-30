@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Event Capturing</title>
+</head>
+<body>
+    <h2>RICR Event Capturing Demo</h2>
+    <div id="grandparent">
+        <button>grandparent</button>
+        <div id="parent">
+            <button>parent</button>
+            <button id="child">child</button>
+        </div>
+    </div>
+    <!-- ---------------------------------------- -->
+    <h2>RICR Event Propagation Comparison</h2>
+    <div id="grp">
+        grand parent
+        <div id="pp">
+            parent
+            <button id="bt">child</button>
+        </div>
+    </div>
+    <!-- -------------------------------- -->
+    <script >const grandparent=document.getElementById("grandparent");
+const parent=document.getElementById("parent");
+const child=document.getElementById("child");
+
+grandparent.addEventListener("click",()=>
+{
+    console.log("this is grand parent div");
+},true);
+parent.addEventListener("click",()=>
+{
+    console.log("this is parent div");
+    
+},true);
+child.addEventListener("click" ,()=>
+{
+    console.log("this is child button");
+    
+},true);
+// ------------------------
+const grp=document.getElementById("grp");
+const pp=document.getElementById("pp");
+const bt=document.getElementById("bt");
+
+grp.addEventListener("click",function()
+{
+    console.log("this is course dashboard");
+    
+},{capture:true});
+pp.addEventListener("click",function()
+{
+    console.log("this is course section");
+    
+},{capture:true})
+bt.addEventListener("click",function()
+{
+    console.log("this is course btn");
+    
+},{capture:true})</script>
+</body>
+</html>

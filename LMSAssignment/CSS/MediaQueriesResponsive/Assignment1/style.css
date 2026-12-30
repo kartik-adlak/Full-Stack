@@ -1,0 +1,33 @@
+* {
+    box-sizing: border-box;
+}
+.container{
+    border:1px solid black;
+    display: grid;
+    grid-template-columns:1fr 1fr 1fr;
+    row-gap: 20px;
+    column-gap: 20px;
+    padding:60px;
+    .box{
+        border:1px solid black;
+        height:200px;
+        width:100%;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+    }
+}
+@media(max-width:1032px)
+{
+    .container{
+        grid-template-columns: 1fr 1fr;
+        padding:30px;
+    }
+}
+@media(max-width:480px)
+{
+    .container{
+        grid-template-columns:1fr;
+        padding:60px;
+    }
+}

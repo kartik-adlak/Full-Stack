@@ -1,0 +1,112 @@
+<!doctype html>
+<html>
+  <head>
+    <title>Student Registration Form Validator</title>
+
+    <style>
+      body {
+        font-family: Arial, sans-serif;
+        background-color: #f2f2f2;
+        padding: 30px;
+      }
+
+      h2 {
+        text-align: center;
+      }
+
+      .container {
+        background-color: white;
+        max-width: 350px;
+        margin: auto;
+        padding: 25px;
+        border-radius: 10px;
+      }
+
+      label {
+        display: block;
+        margin-top: 15px;
+      }
+
+      input {
+        width: 100%;
+        padding: 10px;
+        margin-top: 5px;
+        box-sizing: border-box;
+      }
+
+      button {
+        margin-top: 15px;
+        padding: 10px;
+        width: 100%;
+        background-color: blue;
+        color: white;
+        border: none;
+        cursor: pointer;
+        border-radius: 5px;
+      }
+    </style>
+  </head>
+
+  <body>
+    <h2>Student Registration Form</h2>
+
+    <div class="container">
+      <form id="studentForm">
+        <label>Full Name:</label>
+        <input type="text" id="fullName" name="fullName" required />
+
+        <label>Email Address:</label>
+        <input type="email" id="email" name="email" required />
+
+        <button type="button" id="checkEmail">Check Email</button>
+
+        <label>Password:</label>
+        <input
+          type="password"
+          id="password"
+          name="password"
+          required
+          minlength="8"
+          maxlength="20"
+        />
+
+        <button type="button" id="checkPassword">Check Password</button>
+
+        <button type="submit">Register</button>
+      </form>
+    </div>
+
+    <script>
+      const emailInput = document.getElementById("email");
+      const passwordInput = document.getElementById("password");
+
+      const checkEmailBtn = document.getElementById("checkEmail");
+      const checkPasswordBtn = document.getElementById("checkPassword");
+
+      checkEmailBtn.addEventListener("click", function () {
+        const email = emailInput.value;
+        if (emailInput.checkValidity()) {
+          console.log("Valid Email:", email);
+        } else {
+          console.log("Invalid Email: Please enter a valid email address");
+        }
+      });
+
+      checkPasswordBtn.addEventListener("click", function () {
+        const password = passwordInput.value;
+        if (password.length >= 8 && password.length <= 20) {
+          console.log("Valid Password Length");
+        } else {
+          console.log(
+            "Invalid Password: Password must contain 8 to 20 characters",
+          );
+        }
+      });
+      const studentForm = document.getElementById("studentForm");
+      studentForm.addEventListener("submit", function (event) {
+        event.preventDefault();
+        console.log("Registration Successful");
+      });
+    </script>
+  </body>
+</html>

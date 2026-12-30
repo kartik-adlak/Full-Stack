@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <script>
+        let marks = [85.5, 92.7, 76.4, 88.9, 95.2];
+console.log("Student Marks:", marks);
+let decimalMark = 85.7;
+console.log("Original Decimal Mark:", decimalMark);
+console.log("Math.round():", Math.round(decimalMark));
+console.log("Math.floor():", Math.floor(decimalMark));
+console.log("Math.ceil():", Math.ceil(decimalMark));
+console.log("Math.trunc():", Math.trunc(decimalMark));
+console.log("Lowest Mark:", Math.min(...marks));
+console.log("Highest Mark:", Math.max(...marks));
+let difference = marks[0] - marks[1];
+console.log("Negative Difference:", difference);
+console.log("Absolute Difference:", Math.abs(difference));
+console.log("Addition:", marks[0] + marks[1]);
+console.log("Subtraction:", marks[1] - marks[0]);
+console.log("Multiplication:", marks[0] * marks[1]);
+console.log("Division:", marks[1] / marks[0]);
+console.log("Remainder:", marks[1] % marks[0]);
+console.log("Sign of Positive Number:", Math.sign(25));
+console.log("Sign of Negative Number:", Math.sign(-25));
+console.log("Sign of Zero:", Math.sign(0));
+    </script>
+</body>
+</html>

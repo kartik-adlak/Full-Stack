@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Document</title>
+  </head>
+  <body>
+    <!doctype html>
+    <html>
+      <head>
+        <title>Student Registration Form</title>
+        <link rel="stylesheet" href="style.css" />
+      </head>
+      <body>
+        <h2>Student Registration Form</h2>
+
+        <form id="studentForm">
+          <label for="fullName">Full Name:</label>
+          <input type="text" id="fullName" name="fullName" required />
+
+          <label for="email">Email Address:</label>
+          <input type="email" id="email" name="email" required />
+
+          <label for="course">Course Name:</label>
+          <input type="text" id="course" name="course" required />
+
+          <button type="submit">Submit</button>
+        </form>
+        <script>
+          const studentForm = document.getElementById("studentForm");
+
+          studentForm.addEventListener("submit", function (event) {
+            event.preventDefault();
+
+            const name = document.getElementById("fullName").value;
+            const email = document.getElementById("email").value;
+            const course = document.getElementById("course").value;
+
+            console.log("Student Name:", name);
+            console.log("Student Email:", email);
+            console.log("Selected Course:", course);
+          });
+        </script>
+      </body>
+    </html>
+  </body>
+</html>

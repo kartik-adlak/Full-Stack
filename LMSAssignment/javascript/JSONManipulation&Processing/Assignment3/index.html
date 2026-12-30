@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Document</title>
+  </head>
+  <body>
+    RICR Student and Subject Management System
+    <script>
+      const student = {
+        name: "Kartik Adlak",
+        age: 21,
+        course: "B.Tech CSE",
+        subjects: ["Java", "DBMS", "Operating System", "Computer Networks"],
+      };
+      console.log("----- STUDENT INFORMATION -----");
+      console.log("Name:", student.name);
+      console.log("Age:", student["age"]);
+      console.log("Course:", student.course);
+      console.log("\n----- SUBJECT INFORMATION -----");
+      console.log("First Subject:", student.subjects[0]);
+      console.log("Second Subject:", student.subjects[1]);
+      console.log(
+        "Last Subject:",
+        student.subjects[student.subjects.length - 1],
+      );
+      const students = [
+        {
+          name: "Kartik Adlak",
+          age: 21,
+          course: "B.Tech CSE",
+        },
+        {
+          name: "Kalpesh",
+          age: 22,
+          course: "B.Tech IT",
+        },
+        {
+          name: "Gaurav",
+          age: 21,
+          course: "B.Tech CSE",
+        },
+      ];
+      console.log("\n----- STUDENTS ARRAY INFORMATION -----");
+      console.log("First Student Name:", students[0].name);
+      console.log("Second Student Course:", students[1].course);
+      console.log("Third Student Age:", students[2].age);
+
+      const employee = {
+        name: "Rahul Sharma",
+        department: {
+          name: "Development",
+          floor: 3,
+        },
+        skills: ["JavaScript", "Java", "React", "Node.js"],
+      };
+
+      console.log("\n----- EMPLOYEE INFORMATION -----");
+      console.log("Department Name:", employee.department.name);
+      console.log("Department Floor:", employee.department.floor);
+      console.log("First Skill:", employee.skills[0]);
+    </script>
+  </body>
+</html>

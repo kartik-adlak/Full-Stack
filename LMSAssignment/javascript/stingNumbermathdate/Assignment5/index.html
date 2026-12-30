@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    Open inspect and console for javascript output
+    <script>
+        let currentDate = new Date();
+console.log("Current Date and Time:", currentDate);
+let birthday = new Date("2005-08-15");
+console.log("Student Birthday:", birthday);
+let eventDate = new Date(2026, 11, 25);
+console.log("Institute Event Date:", eventDate);
+let timestampDate = new Date(0);
+console.log("Timestamp Date:", timestampDate);
+console.log("Timestamp in ISO Format:", timestampDate.toISOString());
+console.log("Birth Year:", birthday.getFullYear());
+console.log("Birth Month:", birthday.getMonth() + 1);
+console.log("Birth Date:", birthday.getDate());
+console.log("Birth Day:", birthday.getDay());
+console.log("Readable Date:", birthday.toDateString());
+console.log("Indian Date Format:", birthday.toLocaleDateString("en-IN"));
+    </script>
+</body>
+</html>

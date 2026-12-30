@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    open console to see output
+    <script>
+        let student = {
+    name: "Kartik Adlak",
+    age: 21,
+
+    address: {
+        city: "Bhopal",
+        state: "Madhya Pradesh",
+        pincode: 462001
+    },
+
+    course: {
+        title: "B.Tech Computer Science",
+        duration: "4 Years"
+    }
+};
+
+console.log("Student Name:", student.name);
+console.log("City:", student.address.city);
+console.log("State:", student.address.state);
+console.log("Course:", student.course.title);
+
+console.log("Pincode:", student.address["pincode"]);
+console.log("Course Duration:", student.course["duration"]);
+
+let propertyName = "city";
+console.log("Dynamic City:", student.address[propertyName]);
+
+student.address.city = "Indore";
+student.address.state = "Madhya Pradesh";
+
+student.address.landmark = "Rajwada Palace";
+
+console.log("\nUpdated Address:");
+console.log(student.address);
+    </script>
+</body>
+</html>

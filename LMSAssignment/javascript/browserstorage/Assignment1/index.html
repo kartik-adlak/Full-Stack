@@ -1,0 +1,167 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>document</title>
+  </head>
+  <body>
+    <div class="container">
+      <h1>Student Storage Manager</h1>
+      <div class="card">
+        <h2>1. Student Preference Manager</h2>
+
+        <label>Preferred Language</label>
+        <input type="text" id="language" placeholder="Enter language" />
+
+        <label>Preferred Theme</label>
+        <select id="theme">
+          <option value="">Select Theme</option>
+          <option value="Light">Light</option>
+          <option value="Dark">Dark</option>
+          <option value="Blue">Blue</option>
+        </select>
+
+        <button onclick="savePreferences()">Save Preferences</button>
+        <button onclick="loadPreferences()">Load Preferences</button>
+        <button onclick="removeTheme()" class="danger">Remove Theme</button>
+        <button onclick="clearPreferences()" class="danger">
+          Clear Preferences
+        </button>
+
+        <div class="output" id="preferenceOutput"></div>
+        <p class="message" id="preferenceMessage"></p>
+      </div>
+      <div class="card">
+        <h2>2. Temporary Course Activity Tracker</h2>
+        <label>Current Lesson</label>
+        <input type="text" id="lesson" placeholder="Enter lesson name" />
+        <label>Activity Step</label>
+        <input type="number" id="step" placeholder="Enter activity step" />
+        <button onclick="saveProgress()">Save Progress</button>
+        <button onclick="restoreProgress()">Restore Progress</button>
+        <button onclick="removeProgress()" class="danger">
+          Remove Progress
+        </button>
+        <button onclick="clearSessionData()" class="danger">
+          Clear Session Data
+        </button>
+
+        <div class="output" id="progressOutput">
+          Course progress will appear here.
+        </div>
+
+        <p class="message" id="progressMessage"></p>
+      </div>
+    </div>
+
+    <script>
+      function savePreferences() {
+        let language = document.getElementById("language").value;
+        let theme = document.getElementById("theme").value;
+        if (!language || !theme) {
+          document.getElementById("preferenceMessage").innerText =
+            "Please enter language and select a theme.";
+          return;
+        }
+        localStorage.setItem("studentLanguage", language);
+        localStorage.setItem("studentTheme", theme);
+        document.getElementById("preferenceMessage").innerText =
+          "Preferences saved successfully!";
+      }
+
+      function loadPreferences() {
+        let language = localStorage.getItem("studentLanguage");
+        let theme = localStorage.getItem("studentTheme");
+        document.getElementById("language").value = language || "";
+        document.getElementById("theme").value = theme || "";
+        document.getElementById("preferenceOutput").innerHTML =
+          "Language: " +
+          (language === null ? "Not saved" : language) +
+          "<br>Theme: " +
+          (theme === null ? "Not saved" : theme);
+        document.getElementById("preferenceMessage").innerText =
+          "Preferences loaded.";
+      }
+
+      function removeTheme() {
+        localStorage.removeItem("studentTheme");
+
+        document.getElementById("theme").value = "";
+
+        document.getElementById("preferenceMessage").innerText =
+          "Theme removed. Language preference is still saved.";
+
+        loadPreferences();
+      }
+
+      function clearPreferences() {
+        if (confirm("Clear all local storage data for this origin?")) {
+          localStorage.clear();
+          document.getElementById("language").value = "";
+          document.getElementById("theme").value = "";
+          document.getElementById("preferenceOutput").innerText =
+            "All preferences cleared.";
+          document.getElementById("preferenceMessage").innerText =
+            "Local storage cleared.";
+        }
+      }
+
+      function saveProgress() {
+        let lesson = document.getElementById("lesson").value;
+        let step = document.getElementById("step").value;
+        if (!lesson || step === "" || Number(step) < 0) {
+          document.getElementById("progressMessage").innerText =
+            "Please enter a lesson and a valid activity step.";
+          return;
+        }
+        sessionStorage.setItem("courseLesson", lesson);
+        sessionStorage.setItem("activityStep", Number(step));
+        document.getElementById("progressMessage").innerText =
+          "Course progress saved successfully!";
+      }
+
+      function restoreProgress() {
+        let lesson = sessionStorage.getItem("courseLesson");
+        let step = sessionStorage.getItem("activityStep");
+        document.getElementById("lesson").value = lesson || "";
+        document.getElementById("step").value = step || "";
+        document.getElementById("progressOutput").innerHTML =
+          "Lesson: " +
+          (lesson === null ? "Not saved" : lesson) +
+          "<br>Activity Step: " +
+          (step === null ? "Not saved" : step) +
+          "<br>Retrieved Step Type: " +
+          (step === null ? "Not available" : typeof step);
+
+        document.getElementById("progressMessage").innerText =
+          "Progress restored.";
+      }
+
+      function removeProgress() {
+        sessionStorage.removeItem("activityStep");
+
+        document.getElementById("step").value = "";
+
+        document.getElementById("progressMessage").innerText =
+          "Activity step removed. Lesson is still saved.";
+
+        restoreProgress();
+      }
+      function clearSessionData() {
+        if (confirm("Clear all session storage data for this tab?")) {
+          sessionStorage.clear();
+
+          document.getElementById("lesson").value = "";
+          document.getElementById("step").value = "";
+
+          document.getElementById("progressOutput").innerText =
+            "All session data cleared.";
+
+          document.getElementById("progressMessage").innerText =
+            "Session storage cleared.";
+        }
+      }
+    </script>
+  </body>
+</html>

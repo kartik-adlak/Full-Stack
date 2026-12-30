@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Document</title>
+  </head>
+  <body>
+    open console to see output
+    <script>
+      let student = {
+        name: "Kartik Adlak",
+        age: 21,
+        city: "Bhopal",
+        course: "B.Tech CSE",
+      };
+      console.log("----- Student 1 -----");
+      let keys = Object.keys(student);
+      console.log("Property Names:", keys);
+      console.log("First Key:", keys[0]);
+      console.log("Second Key:", keys[1]);
+      console.log("Total Keys:", keys.length);
+      let values = Object.values(student);
+      console.log("Student Details:", values);
+      console.log("First Value:", values[0]);
+      console.log("Total Values:", values.length);
+      let entries = Object.entries(student);
+      console.log("Key-Value Pairs:", entries);
+      for (let [key, value] of entries) {
+        console.log(key + ": " + value);
+      }
+      let student2 = {
+        name: "Rahul",
+        age: 22,
+        city: "Indore",
+        course: "B.Tech IT",
+      };
+      console.log("\n----- Student 2 -----");
+      let keys2 = Object.keys(student2);
+      console.log("Property Names:", keys2);
+      console.log("First Key:", keys2[0]);
+      console.log("Second Key:", keys2[1]);
+      console.log("Total Keys:", keys2.length);
+      let values2 = Object.values(student2);
+      console.log("Student Details:", values2);
+      console.log("First Value:", values2[0]);
+      console.log("Total Values:", values2.length)
+      let entries2 = Object.entries(student2);
+      console.log("Key-Value Pairs:", entries2);
+      for (let [key, value] of entries2) {
+        console.log(key + ": " + value);
+      }
+    </script>
+  </body>
+</html>

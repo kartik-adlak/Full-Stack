@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <h2>RICR Course Resources</h2>
+    <a href="https://ricr.in" target="_blank" id="htmlLink">
+        HTML Course
+    </a>
+    <br><br>
+    <a href="https://ricr.in" target="_blank">
+        JavaScript Course
+    </a>
+    <br><br>
+    <a href="https://ricr.in" target="_blank">
+        React Course
+    </a>
+    <hr>
+    <h2>RICR Student Registration</h2>
+    <form id="registrationForm">
+        <input type="text" id="nameInput" placeholder="Enter your name">
+        <button type="submit">Submit</button>
+    </form>
+    <p id="message"></p>
+    <script>
+let viewProfile = document.getElementById("viewProfile");
+let viewCourse = document.getElementById("viewCourse");
+let checkAttendance = document.getElementById("checkAttendance");
+let dashboardMessage = document.getElementById("dashboardMessage");
+function showProfile() {
+    dashboardMessage.textContent = "Student Profile: Prince Patel, BCA Student.";
+}
+viewProfile.addEventListener("click", showProfile);
+viewCourse.addEventListener("click", () => {
+    dashboardMessage.textContent = "Your course is Full Stack Development.";
+});
+checkAttendance.addEventListener("click", function() {
+    dashboardMessage.textContent = "Your attendance is 85%.";
+});
+let claimOffer = document.getElementById("claimOffer");
+let completeTasks = document.getElementById("completeTasks");
+let offerMessage = document.getElementById("offerMessage");
+let taskMessage = document.getElementById("taskMessage");
+let progressMessage = document.getElementById("progressMessage");
+claimOffer.addEventListener("click", function() {
+    offerMessage.textContent = "Offer claimed successfully!";
+}, { once: true });
+completeTasks.addEventListener("click", function() {
+    taskMessage.textContent = "Course task completed.";
+});
+completeTasks.addEventListener("click", function() {
+    progressMessage.textContent = "Progress updated successfully.";
+});
+    </script>
+
+</body>
+</html>

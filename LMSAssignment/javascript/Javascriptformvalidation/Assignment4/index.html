@@ -1,0 +1,103 @@
+<!doctype html>
+<html>
+  <head>
+    <title>Student Registration Error Messages</title>
+
+    <style>
+      body {
+        font-family: Arial, sans-serif;
+        background-color: #f2f2f2;
+        padding: 30px;
+      }
+
+      h2 {
+        text-align: center;
+      }
+
+      .container {
+        background-color: white;
+        max-width: 350px;
+        margin: auto;
+        padding: 25px;
+        border-radius: 10px;
+      }
+
+      label {
+        display: block;
+        margin-top: 15px;
+      }
+
+      input {
+        width: 100%;
+        padding: 10px;
+        margin-top: 5px;
+        box-sizing: border-box;
+      }
+
+      button {
+        margin-top: 15px;
+        padding: 10px;
+        width: 100%;
+        background-color: blue;
+        color: white;
+        border: none;
+        cursor: pointer;
+        border-radius: 5px;
+      }
+
+      span {
+        color: red;
+        font-size: 13px;
+      }
+    </style>
+  </head>
+
+  <body>
+    <h2>Student Registration Form</h2>
+
+    <div class="container">
+      <form>
+        <!-- Full Name -->
+        <label>Full Name:</label>
+        <input type="text" id="name" name="name" />
+        <span id="nameError"></span>
+        <button type="button" onclick="validateName()">Check Name</button>
+        <label>Username:</label>
+        <input type="text" id="username" name="username" />
+        <span id="usernameError"></span>
+        <label>Email Address:</label>
+        <input type="email" id="email" name="email" />
+        <span id="emailError"></span>
+      </form>
+    </div>
+    <script>
+      function validateName() {
+        const name = document.getElementById("name");
+        const error = document.getElementById("nameError");
+        if (name.value.trim() === "") {
+          error.textContent = "Please enter your name.";
+        } else {
+          error.textContent = "";
+        }
+      }
+      const username = document.getElementById("username");
+      const usernameError = document.getElementById("usernameError");
+      username.addEventListener("input", function () {
+        if (username.value.trim() === "") {
+          usernameError.textContent = "Username cannot be empty.";
+        } else {
+          usernameError.textContent = "";
+        }
+      });
+      const email = document.getElementById("email");
+      const emailError = document.getElementById("emailError");
+      email.addEventListener("input", function () {
+        if (email.validity.typeMismatch) {
+          emailError.textContent = "Please enter a valid email address.";
+        } else {
+          emailError.textContent = "";
+        }
+      });
+    </script>
+  </body>
+</html>

@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Document</title>
+  </head>
+  <body>
+    open console to see output
+    <script>
+      let courses = ["Java", "JavaScript", "Python", "C++"];
+
+      let [course1, course2, course3] = courses;
+
+      console.log("First Course:", course1);
+      console.log("Second Course:", course2);
+      console.log("Third Course:", course3);
+
+      let marks = [85, 90, 78, 95];
+
+      let [mark1, mark2, mark3] = marks;
+
+      console.log("First Mark:", mark1);
+      console.log("Second Mark:", mark2);
+      console.log("Third Mark:", mark3);
+
+      let student = ["Kartik Adlak", 21, "Bhopal", "B.Tech CSE"];
+
+      let [name, age] = student;
+
+      console.log("Student Name:", name);
+      console.log("Student Age:", age);
+
+      let colors = ["Red", "Green", "Blue", "Yellow"];
+
+      let [color1, , color3] = colors;
+
+      console.log("First Color:", color1);
+      console.log("Third Color:", color3);
+
+      let student2 = ["Rahul", 22];
+
+      let [studentName, studentAge, city = "Bhopal"] = student2;
+
+      console.log("Student Name:", studentName);
+      console.log("Student Age:", studentAge);
+      console.log("Default City:", city);
+
+      let marks2 = [88, 92];
+
+      let [m1, m2, m3 = 75] = marks2;
+
+      console.log("Mark 1:", m1);
+      console.log("Mark 2:", m2);
+      console.log("Default Mark 3:", m3);
+
+      let values = [undefined, null];
+
+      let [value1 = "Not Provided", value2 = "Not Available"] = values;
+
+      console.log("Undefined Value:", value1);
+      console.log("Null Value:", value2);
+
+      console.log("\n----- Student Record Summary -----");
+      console.log("Name:", name);
+      console.log("Age:", age);
+      console.log("Course:", course1);
+      console.log("Marks:", mark1, mark2, mark3);
+      console.log("City:", city);
+      console.log("Default Mark:", m3);
+    </script>
+  </body>
+</html>

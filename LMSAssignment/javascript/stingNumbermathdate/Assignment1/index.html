@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <p>
+        Note:
+        open console to see output of javascript
+    </p>
+    <script>
+        let name="rAHUL sHarMa";
+        let formattedname=name.trim().toUpperCase();
+        console.log("uppercase name is"+formattedname);
+        let coursedescription="JavaScript is most powerful language";
+        console.log(coursedescription.charAt(0));
+        console.log(coursedescription.at(-1));
+        let slice=coursedescription.slice(2,4);
+        console.log(slice);
+        let substring=coursedescription.substring(0,2);
+        console.log(+substring);
+        console.log(coursedescription.indexOf("most"))
+        console.log(coursedescription.includes("most"))
+        console.log(coursedescription.startsWith("JavaScript"))
+        console.log(coursedescription.endsWith("language"))
+        // 1. Create a sentence containing "HTML" twice
+         let courseMessage = "HTML is easy to learn. HTML is used to create web pages.";
+         console.log("Original Message:", courseMessage);
+         // replace() replaces only the first occurrence of "HTML"
+         let replacedMessage = courseMessage.replace("HTML", "JavaScript");
+        console.log("After replace():", replacedMessage);
+        // replaceAll() replaces every occurrence of "HTML"
+         let replacedAllMessage = courseMessage.replaceAll("HTML", "JavaScript");
+          console.log("After replaceAll():", replacedAllMessage);
+         // 2. Convert the message into different letter cases
+        // toUpperCase() converts all letters to uppercase
+           console.log("Uppercase Message:", courseMessage.toUpperCase());
+         // toLowerCase() converts all letters to lowercase
+           console.log("Lowercase Message:", courseMessage.toLowerCase());
+          // 3. Combine a greeting and a student group name using concat()
+          let greeting = "Hello, ";
+          let studentGroup = "JavaScript Students";
+          console.log("Greeting:", greeting);   
+          console.log("Student Group:", studentGroup);
+        // concat() joins two or more strings
+          let combinedMessage = greeting.concat(studentGroup);
+          console.log("Combined Message:", combinedMessage);
+          // repeat() repeats a string the specified number of times
+         let separator = "*".repeat(10);
+         console.log("Separator:", separator);
+         // 5. Convert a comma-separated string into an array
+          let courseNames = "HTML,CSS,JavaScript,Java";
+         console.log("Original Course Names:", courseNames);
+            // split(",") separates the string wherever a comma appears
+            let courseArray = courseNames.split(",");
+          console.log("Course Array:", courseArray);
+           // 6. Separate a sentence into an array of words
+           let sentence = "JavaScript makes web development interesting";
+              console.log("Original Sentence:", sentence);
+           // split(" ") separates the sentence wherever a space appears
+               let wordArray = sentence.split(" ");
+           console.log("Word Array:", wordArray);
+            // 7. Remove whitespace from the beginning and end of a string
+             let sampleText = "   Welcome to JavaScript!   ";
+           console.log("Original Text:", JSON.stringify(sampleText));
+           // trimStart() removes whitespace only from the beginning
+           console.log("After trimStart():", JSON.stringify(sampleText.trimStart()));
+           // trimEnd() removes whitespace only from the end
+           console.log("After trimEnd():", JSON.stringify(sampleText.trimEnd()));
+    </script>
+</body>
+</html>

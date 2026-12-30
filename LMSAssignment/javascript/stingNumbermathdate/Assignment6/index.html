@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    Open console by right clicking 
+    <script>
+        let currentDate = new Date();
+console.log("Current Date and Time:", currentDate);
+let admissionDate = new Date(2026, 6, 15);
+console.log("Admission Date:", admissionDate);
+let examDate = new Date("2026-12-20T10:30:00");
+console.log("Exam Date:", examDate);
+console.log("Exam Day:", examDate.getDate());
+console.log("Exam Hour:", examDate.getHours());
+let timestampDate = new Date(0);
+console.log("Timestamp Date:", timestampDate);
+console.log("ISO Format:", timestampDate.toISOString());
+console.log("Current Timestamp:", Date.now());
+let copiedDate = new Date(admissionDate);
+copiedDate.setDate(copiedDate.getDate() + 10);
+console.log("Original Admission Date:", admissionDate);
+console.log("Modified Copy Date:", copiedDate);
+console.log("Admission Year:", admissionDate.getFullYear());
+console.log("Admission Month:", admissionDate.getMonth() + 1);
+console.log("Admission Day:", admissionDate.getDate());
+console.log("Admission Weekday:", admissionDate.getDay());
+console.log("Admission Hours:", admissionDate.getHours());
+console.log("Admission Timestamp:", admissionDate.getTime());
+console.log("UTC Year:", admissionDate.getUTCFullYear());
+console.log("UTC Hours:", admissionDate.getUTCHours());
+    </script>
+</body>
+</html>

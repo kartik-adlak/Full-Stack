@@ -1,0 +1,141 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Student Preference Cookie Manager</title>
+
+</head>
+
+<body>
+
+<div class="container">
+
+    <h1>Student Preference Cookie Manager</h1>
+
+    <div class="card">
+
+        <h2>Manage Preferences</h2>
+
+        <label>Preferred Language</label>
+        <input type="text" id="language" placeholder="Enter language">
+
+        <label>Preferred Theme</label>
+        <input type="text" id="theme" placeholder="Enter theme">
+
+        <button onclick="savePreferences()">Save Preferences</button>
+
+        <button onclick="viewPreferences()">View Preferences</button>
+
+        <button onclick="updateTheme()">Update Theme</button>
+
+        <button onclick="deleteTheme()" class="danger">Delete Theme</button>
+
+        <div class="output" id="output">
+            Cookie information will appear here.
+        </div>
+
+        <p class="message" id="message"></p>
+
+    </div>
+
+</div>
+
+
+<script>
+
+function getCookie(name) {
+
+    let cookies = document.cookie.split("; ");
+
+    for (let cookie of cookies) {
+
+        let parts = cookie.split("=");
+
+        let key = parts.shift();
+
+        if (key === name) {
+            return decodeURIComponent(parts.join("="));
+        }
+    }
+
+    return null;
+}
+function savePreferences() {
+
+    let language = document.getElementById("language").value;
+    let theme = document.getElementById("theme").value;
+
+    if (!language || !theme) {
+
+        document.getElementById("message").innerText =
+            "Please enter both language and theme.";
+
+        return;
+    }
+
+    document.cookie =
+        "studentLanguage=" + encodeURIComponent(language) +
+        "; max-age=604800; path=/";
+
+    document.cookie =
+        "studentTheme=" + encodeURIComponent(theme) +
+        "; max-age=604800; path=/";
+
+    document.getElementById("message").innerText =
+        "Preferences saved successfully!";
+}
+
+function viewPreferences() {
+
+    let language = getCookie("studentLanguage");
+    let theme = getCookie("studentTheme");
+
+    document.getElementById("output").innerHTML =
+        "Language: " + (language === null ? "Not found" : language) +
+        "<br>Theme: " + (theme === null ? "Not found" : theme);
+
+    document.getElementById("message").innerText =
+        "Cookie information displayed.";
+}
+function updateTheme() {
+
+    let newTheme = document.getElementById("theme").value;
+
+    if (!newTheme) {
+
+        document.getElementById("message").innerText =
+            "Please enter a new theme.";
+
+        return;
+    }
+
+    if (getCookie("studentTheme") === null) {
+
+        document.getElementById("message").innerText =
+            "Theme cookie does not exist. Save preferences first.";
+
+        return;
+    }
+
+    document.cookie =
+        "studentTheme=" + encodeURIComponent(newTheme) +
+        "; max-age=604800; path=/";
+    document.getElementById("message").innerText =
+        "Theme updated successfully!";
+    viewPreferences();
+}
+
+function deleteTheme() {
+
+    document.cookie =
+        "studentTheme=; expires=Thu, 01 Jan 1970 00:00:00 UTC; path=/";
+    document.getElementById("theme").value = "";
+    document.getElementById("message").innerText =
+        "Theme cookie deleted successfully.";
+    viewPreferences();
+}
+</script>
+</body>
+</html>

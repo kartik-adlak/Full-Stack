@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Document</title>
+  </head>
+  <body>
+    open console to see output
+    <script>
+      let students = [
+        {
+          name: "Kartik Adlak",
+          course: "B.Tech CSE",
+          address: {
+            city: "Bhopal",
+            state: "Madhya Pradesh",
+          },
+          marks: [85, 90, 78],
+        },
+        {
+          name: "Rahul",
+          course: "B.Tech IT",
+          address: {
+            city: "Indore",
+            state: "Madhya Pradesh",
+          },
+          marks: [80, 75, 88],
+        },
+        {
+          name: "Aman",
+          course: "BCA",
+          address: {
+            city: "Gwalior",
+            state: "Madhya Pradesh",
+          },
+          marks: [70, 85, 92],
+        },
+      ];
+      console.log("----- Selected Student Details -----");
+      console.log("Name:", students[0].name);
+      console.log("Course:", students[0].course);
+      console.log("City:", students[0].address.city);
+      console.log("State:", students[0].address.state);
+      console.log("Rahul's Second Mark:", students[1].marks[1]);
+      students[0].address.city = "Indore";
+      students[0].address.pincode = 462001;
+      students[0].marks[0] = 95;
+      students[1].marks.push(90);
+      console.log("\n----- Updated Student Records -----");
+      console.log(students);
+    </script>
+  </body>
+</html>

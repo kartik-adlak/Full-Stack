@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Document</title>
+  </head>
+  <body>
+    RICR Student Data Conversion System
+    <script>
+      const studentJSON =
+        '{"name":"Kartik Adlak","age":21,"course":"B.Tech CSE","marks":85}';
+      const student = JSON.parse(studentJSON);
+      console.log("Parsed Student Object:");
+      console.log(student);
+      console.log("Student Name:", student.name);
+      console.log("Student Course:", student.course);
+      console.log("Student Marks:", student.marks);
+      const coursesJSON = '["Java","JavaScript","Python","C"]';
+      const courses = JSON.parse(coursesJSON);
+      console.log("First Course:", courses[0]);
+      console.log("Last Course:", courses[courses.length - 1]);
+      const numberJSON = "100";
+      const number = JSON.parse(numberJSON);
+      console.log("Parsed Number:", number);
+      console.log("Number Type:", typeof number);
+      student.marks = 95;
+      console.log("Updated Marks:", student.marks);
+      const updatedJSON = JSON.stringify(student);
+      console.log("JSON String:", updatedJSON);
+      console.log("JSON String Type:", typeof updatedJSON);
+      const formattedJSON = JSON.stringify(student, null, 2);
+      console.log("Formatted JSON:");
+      console.log(formattedJSON);
+    </script>
+  </body>
+</html>

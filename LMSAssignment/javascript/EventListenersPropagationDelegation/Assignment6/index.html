@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Removelisteners() method</title>
+</head>
+<body>
+    <h1>RICR Notification Control Panel</h1>
+    <button id="btn1">show notification</button>
+    <p id="para1">this is the paragraph before updation</p>
+    
+         <button id="btn2">stop notification</button>
+    <script>const para1 = document.getElementById("para1");
+const btn1 = document.getElementById("btn1");
+
+function showNotification() {
+
+    para1.innerText = "this is the paragraph after updation";
+};
+
+btn1.addEventListener("click", showNotification)
+
+
+const btn2=document.getElementById("btn2");
+
+function removeNotification() {
+
+    btn1.removeEventListener("click",showNotification);
+};
+
+btn2.addEventListener("click",removeNotification)</script>
+</body>
+</html>

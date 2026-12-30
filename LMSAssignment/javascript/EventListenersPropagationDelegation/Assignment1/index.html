@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <h1>“RICR Student Activity Dashboard”</h1>
+    <button id="profile">View Profile</button>
+    <div id="pview"></div>
+    <button id="course">View Course</button>
+    <div id="pcourse"></div>
+    <button id="attendence">Check Attendence</button>
+    <div id="pattendence"></div>
+    <script>
+      let a=document.getElementById("profile");
+      let b=document.getElementById("course");
+      let c=document.getElementById("attendence");
+      a.addEventListener("click",()=>{
+         let c=document.getElementById("pview");
+         let d=document.createElement("p");
+         d.innerText="view button click"
+         c.append(d);
+      });
+      b.addEventListener("click",()=>{
+        let e=document.getElementById("pcourse");
+         let h=document.createElement("p");
+         h.innerText="course button click"
+         e.append(h);
+      });
+      c.addEventListener("click",()=>{
+        let f=document.getElementById("pattendence");
+         let k=document.createElement("p");
+         k.innerText="attendence button click"
+         f.append(k);
+      });
+    </script>
+</body>
+</html>

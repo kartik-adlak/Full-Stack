@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Document</title>
+  </head>
+  <body>
+    <script>
+      let studentScore = 87;
+      let courseFee = 125000;
+      let attendancePercentage = 92.5678;
+      console.log("Original Student Score:", studentScore);
+      console.log("Original Course Fee:", courseFee);
+      console.log("Original Attendance:", attendancePercentage);
+      let scoreString = studentScore.toString();
+      console.log("Score as String:", scoreString);
+      console.log("Data Type:", typeof scoreString);
+      console.log("Formatted Course Fee:", courseFee.toLocaleString("en-IN"));
+      console.log(
+        "Course Fee in INR:",
+        courseFee.toLocaleString("en-IN", {
+          style: "currency",
+          currency: "INR",
+        }),
+      );
+      console.log(
+        "Attendance (2 Decimal Places):",
+        attendancePercentage.toFixed(2),
+      );
+      let percentage = 98.7654;
+      console.log(
+        "Percentage (4 Significant Digits):",
+        percentage.toPrecision(4),
+      );
+      let totalFee = 12500000;
+      console.log(
+        "Total Fee in Exponential Notation:",
+        totalFee.toExponential(2),
+      );
+    </script>
+  </body>
+</html>

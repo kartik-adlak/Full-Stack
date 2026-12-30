@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Document</title>
+  </head>
+  <body>
+    open console to see output
+    <script>
+      function displayStudent(name, ...subjects) {
+        console.log("Student Name:", name);
+        console.log("Subjects:", subjects);
+      }
+
+      displayStudent("Kartik Adlak", "HTML", "CSS", "JavaScript");
+      displayStudent("Rahul", "Java", "Python");
+      displayStudent("Aman", "C", "C++", "Java", "React");
+
+      function calculateTotal(...fees) {
+        let total = 0;
+
+        for (let fee of fees) {
+          total += fee;
+        }
+
+        return total;
+      }
+
+      console.log("Total Fees (2):", calculateTotal(1000, 2000));
+      console.log("Total Fees (4):", calculateTotal(1000, 2000, 3000, 4000));
+      console.log("Total Fees (0):", calculateTotal());
+
+      function formatMarks(name, ...marks) {
+        let formattedMarks = marks.map((mark) => mark + 5);
+
+        console.log("Student Name:", name);
+        console.log("Original Marks:", marks);
+        console.log("Formatted Marks:", formattedMarks);
+      }
+
+      formatMarks("Kartik Adlak", 70, 80, 90);
+      formatMarks("Rahul", 65, 75, 85, 95);
+    </script>
+  </body>
+</html>

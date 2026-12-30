@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <h1>“RICR Student Selection Portal”</h1>
+    <ul id="ul">
+        <li>KARTIK ADLAK</li>
+        <li>Tanmeh</li>
+        <li>Kapil</li>
+        <li>Kalpesh</li>
+    </ul>
+    <p>Select a student</p>
+    <script>
+      let ul=document.getElementById("ul")
+      ul.addEventListener('click',(event)=>{
+        let m=event.target
+        console.log(`${m.innerText} is  selected`)
+        alert(`${m.innerText} is  selected`)
+      })
+    </script>
+</body>
+</html>

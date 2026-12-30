@@ -1,0 +1,104 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Student Registration Validator</title>
+</head>
+<body>
+
+    <h1>Student Registration Validator</h1>
+
+    <button onclick="validateRegistration()">
+        Validate Registration
+    </button>
+
+    <div id="result">
+        Validation results will appear here.
+    </div>
+
+    <script>
+
+function validateRegistration() {
+
+    let usernamePattern = /^[A-Za-z0-9]{4,10}$/;
+    let emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+    let phonePattern = /^[0-9]{10}$/;
+f
+    let username1 = "Kartik123";
+    let email1 = "kartikadlak363@gmail.com";
+    let phone1 = "8103647783";
+
+
+    let username2 = "He@123";
+    let email2 = "kartikadlak363 gmail.com";
+    let phone2 = "98765";
+  let usernameResult = usernamePattern.test(username1);
+
+    if (usernameResult) {
+        console.log("Username is valid");
+    } else {
+        console.log("Username is invalid");
+    }
+
+    
+
+    let emailResult = emailPattern.test(email1);
+    if (emailResult) {
+        console.log("Email is valid");
+    } else {
+        console.log("Email is invalid");
+    }
+
+    let phoneResult = phonePattern.test(phone1);
+    if (phoneResult) {
+        console.log("Phone number is valid");
+    } else {
+        console.log("Phone number is invalid");
+    }
+
+    let usernameInvalid = usernamePattern.test(username2);
+    let emailInvalid = emailPattern.test(email2);
+    let phoneInvalid = phonePattern.test(phone2);
+ if (usernameInvalid) {
+        console.log("Second username is valid");
+    } else {
+        console.log("Second username is invalid");
+    }
+
+    if (emailInvalid) {
+        console.log("Second email is valid");
+    } else {
+        console.log("Second email is invalid");
+    }
+
+    if (phoneInvalid) {
+        console.log("Second phone is valid");
+    } else {
+        console.log("Second phone is invalid");
+    }
+
+    document.getElementById("result").innerHTML =
+
+        "<h3>Valid Samples</h3>" +
+        "Username: " + username1 + " - " + usernameResult +
+        "<br>Email: " + email1 + " - " + emailResult +
+        "<br>Phone: " + phone1 + " - " + phoneResult +
+
+        "<h3>Invalid Samples</h3>" +
+        "Username: " + username2 + " - " + usernameInvalid +
+        "<br>Email: " + email2 + " - " + emailInvalid +
+        "<br>Phone: " + phone2 + " - " + phoneInvalid;
+
+    if (usernameResult && emailResult && phoneResult) {
+        console.log("Registration Details Valid");
+    } else {
+        console.log("Registration Details Invalid");
+    }
+
+}
+    </script>
+
+</body>
+</html>

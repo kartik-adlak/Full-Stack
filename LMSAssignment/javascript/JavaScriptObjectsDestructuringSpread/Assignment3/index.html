@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Document</title>
+  </head>
+  <body>
+    open console to see output
+    <script>
+      let student = {
+        name: "Kartik Adlak",
+        age: 21,
+        city: "Indore",
+        course: "B.Tech CSE",
+        email: undefined,
+        phone: null,
+
+        address: {
+          city: "Bhopal",
+          state: "Madhya Pradesh",
+        },
+      };
+
+      let { name, age, city, course } = student;
+
+      console.log("Name:", name);
+      console.log("Age:", age);
+      console.log("City:", city);
+      console.log("Course:", course);
+
+      let { name: studentName, course: studentCourse } = student;
+
+      console.log("Student Name:", studentName);
+      console.log("Student Course:", studentCourse);
+
+      let { email = "Not Provided", city: studentCity = "Bhopal" } = student;
+
+      console.log("Email:", email);
+      console.log("City:", studentCity);
+
+      let { phone = "Not Available" } = student;
+
+      console.log("Phone:", phone);
+
+      let {
+        address: { city: addressCity, state: addressState },
+      } = student;
+
+      console.log("Address City:", addressCity);
+      console.log("Address State:", addressState);
+
+      console.log("\n----- Student Profile Summary -----");
+      console.log("Name:", studentName);
+      console.log("Age:", age);
+      console.log("City:", studentCity);
+      console.log("Course:", studentCourse);
+      console.log("Email:", email);
+      console.log("Phone:", phone);
+      console.log("Address:", addressCity + ", " + addressState);
+    </script>
+  </body>
+</html>

@@ -1,0 +1,99 @@
+<!doctype html>
+<html>
+  <head>
+    <title>Student Age and Username Checker</title>
+    <style>
+      body {
+        font-family: Arial, sans-serif;
+        background-color: #f2f2f2;
+        padding: 30px;
+      }
+
+      .container {
+        background-color: white;
+        max-width: 350px;
+        margin: auto;
+        padding: 25px;
+        border-radius: 10px;
+      }
+
+      h2 {
+        text-align: center;
+      }
+
+      label {
+        display: block;
+        margin-top: 15px;
+      }
+
+      input {
+        width: 100%;
+        padding: 10px;
+        margin-top: 5px;
+        box-sizing: border-box;
+      }
+
+      button {
+        margin-top: 10px;
+        padding: 10px;
+        background-color: rgb(20, 20, 246);
+        color: white;
+        border: none;
+        cursor: pointer;
+      }
+    </style>
+  </head>
+  <body>
+    <h2>Student Checker</h2>
+
+    <div class="container">
+      <label>Student Age:</label>
+      <input type="number" id="age" placeholder="Enter your age" />
+      <button id="checkAge">Check Age</button>
+      <label>Quantity (1-10):</label>
+      <input
+        type="number"
+        id="quantity"
+        min="1"
+        max="10"
+        placeholder="Enter quantity"
+      />
+      <label>Username:</label>
+      <input type="text" id="username" placeholder="Enter username" />
+    </div>
+
+    <script>
+      const ageInput = document.getElementById("age");
+      const checkAgeBtn = document.getElementById("checkAge");
+      const quantityInput = document.getElementById("quantity");
+      const usernameInput = document.getElementById("username");
+
+      checkAgeBtn.addEventListener("click", function () {
+        const age = Number(ageInput.value);
+        if (age >= 16 && age <= 60) {
+          console.log("Valid Student Age");
+        } else {
+          console.log("Invalid Student Age");
+        }
+      });
+
+      quantityInput.addEventListener("input", function () {
+        if (quantityInput.checkValidity()) {
+          console.log("Valid Quantity:", quantityInput.value);
+        } else {
+          console.log("Invalid Quantity");
+          quantityInput.reportValidity();
+        }
+      });
+
+      usernameInput.addEventListener("input", function () {
+        const username = usernameInput.value;
+        if (username.length >= 3 && username.length <= 12) {
+          console.log("Valid Username:", username);
+        } else {
+          console.log("Invalid Username: Enter 3 to 12 characters");
+        }
+      });
+    </script>
+  </body>
+</html>
